@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#111111"/>
+  <path d="M13 20h38v7H13zm0 12h38v7H13z" fill="#f4c430"/>
+  <text x="31" y="54" fill="#ffffff" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">OS</text>
+</svg>

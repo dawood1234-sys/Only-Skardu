@@ -68,6 +68,17 @@ Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 
 Do not put MongoDB credentials, JWT secrets, SMTP passwords, or Stripe secret keys in frontend environment variables. Do not commit `.env` files.
 
+## Deploying to Vercel
+
+The frontend and API are separate Vercel projects connected to the same GitHub repository:
+
+1. Import `dawood1234-sys/Only-Skardu` as the **OnlineSkardu** project and set its Root Directory to `frontend`. Vercel detects Vite; set `VITE_API_BASE_URL` to `https://<api-project>.vercel.app/api/v1` and optionally set `VITE_STRIPE_PUBLISHABLE_KEY`.
+2. Import the same repository again as **OnlineSkardu-api** and set its Root Directory to `backend`. Vercel serves the catch-all API function in `api/[...path].js`.
+3. Set the backend project’s environment variables: `DB_URL`, `JWT_SECRET_KEY` (at least 32 random characters), `FRONTEND_URL` (the exact production storefront origin), `NODE_ENV=production`, and any Stripe or SMTP variables required by enabled features.
+4. Redeploy the frontend after setting its API URL. Configure MongoDB Atlas network access for the API deployment and create the initial Super Admin against that database using the `create-super-admin` script and secure environment values.
+
+Never put private backend secrets in the frontend project. Vercel deployments cannot use a local MongoDB URL; use a reachable MongoDB deployment such as Atlas.
+
 ## Roles and access
 
 - Public registration always creates a customer account; the submitted role is ignored.

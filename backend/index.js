@@ -4,6 +4,8 @@ import Connection from "./db/conn.js";
 import dotenv from "dotenv"
 import cookieParser from "cookie-parser"
 import cors from "cors"
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
 import productRouter from "./routes/productRoutes.js";
 import userRouter from "./routes/userRoutes.js";
@@ -60,7 +62,7 @@ app.use((error, _req, res, _next) => {
   });
 });
 
-const startServer = async () => {
+export const startServer = async () => {
   if (!process.env.DB_URL || !process.env.JWT_SECRET_KEY || process.env.JWT_SECRET_KEY.length < 32) {
     throw new Error("DB_URL and a JWT_SECRET_KEY of at least 32 characters must be configured");
   }
@@ -70,9 +72,12 @@ const startServer = async () => {
   });
 };
 
-startServer().catch((error) => {
-  console.error("Server startup failed:", error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  startServer().catch((error) => {
+    console.error("Server startup failed:", error.message);
+    process.exitCode = 1;
+  });
+}
 
 // http://localhost:5000/api/v1/products/create-product
+export default app;
